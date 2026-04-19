@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Английский через мессенджеры | Проект Попова Льва</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        body.dark {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        body.dark .header {
+            background: rgba(15,23,42,0.95);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        body.dark .logo {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        body.dark .nav-links a {
+            color: #cbd5e1;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .theme-toggle {
+            background: #e2e8f0;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        body.dark .theme-toggle {
+            background: #334155;
+            color: #f1f5f9;
+        }
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        body.dark .section {
+            border-bottom-color: #1e293b;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border: 1px solid #eef2ff;
+        }
+        body.dark .card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .rating {
+            font-size: 0.85rem;
+            background: #e6f0ff;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        body.dark .rating {
+            background: #0f172a;
+            color: #93c5fd;
+        }
+        .pros-list, .cons-list {
+            margin: 12px 0;
+            padding-left: 20px;
+        }
+        .pros-list li, .cons-list li {
+            margin: 6px 0;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: #dbeafe;
+            padding: 4px 10px;
+            border-radius: 30px;
+            margin-top: 12px;
+            margin-right: 8px;
+        }
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .grammar-item {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 6px solid #2563eb;
+        }
+        body.dark .grammar-item {
+            background: #1e293b;
+        }
+        .grammar-item .tense-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .grammar-detail {
+            display: none;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+        }
+        body.dark .grammar-detail {
+            border-top-color: #475569;
+        }
+        .grammar-item.open .grammar-detail {
+            display: block;
+        }
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .rule-item {
+            background: white;
+            border-radius: 20px;
+            padding: 16px 20px;
+            cursor: pointer;
+        }
+        body.dark .rule-item {
+            background: #1e293b;
+        }
+        .rule-title {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .rule-content {
+            display: none;
+            margin-top: 12px;
+            color: #334155;
+            line-height: 1.5;
+        }
+        body.dark .rule-content {
+            color: #cbd5e6;
+        }
+        .rule-item.open .rule-content {
+            display: block;
+        }
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: #64748b;
+        }
+        @media (max-width: 640px) {
+            .nav-links { gap: 16px; }
+            .section-title { font-size: 1.6rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+        .fa-chevron-down, .fa-chevron-up { font-size: 0.8rem; }
+        .example-box {
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin: 8px 0;
+        }
+        body.dark .example-box {
+            background: #0f172a;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">📱 English & Messenger</div>
+            <div class="nav-links">
+                <a href="#messengers">Мессенджеры</a>
+                <a href="#tenses">Времена</a>
+                <a href="#rules">Правила</a>
+                <a href="#about">О проекте</a>
+            </div>
+            <button class="theme-toggle" id="darkModeToggle">
+                <i class="fas fa-moon"></i> <span>Тёмная</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- МЕССЕНДЖЕРЫ -->
+        <section id="messengers" class="section">
+            <h2 class="section-title">📲 Сравнение приложений</h2>
+            <div class="cards-grid">
+                <!-- Tandem -->
+                <div class="card">
+                    <h3>Tandem <span class="rating">⭐ 4.0/5 (агрег.)</span></h3>
+                    <p><strong>Формат:</strong> текст, аудио, видео, звонки. Строгая модерация.</p>
+                    <div><strong>Статистика:</strong> 1134+ отзывов, рейтинг от 4.8 (G2) до 3.2 (Trustpilot).</div>
+                    <ul class="pros-list"><i class="fas fa-check-circle" style="color:#16a34a;"></i> <strong>Плюсы:</strong>
+                        <li>✔ Качественное сообщество без спама</li>
+                        <li>✔ Функция коррекции сообщений</li>
+                        <li>✔ Доступны видеозвонки</li>
+                        <li>✔ Статус "Выбор редакции" в App Store</li>
+                    </ul>
+                    <ul class="cons-list"><i class="fas fa-times-circle" style="color:#dc2626;"></i> <strong>Минусы:</strong>
+                        <li>✖ Долгая модерация (от 2 недель до года)</li>
+                        <li>✖ Много пользователей ищут знакомства</li>
+                        <li>✖ Необъяснимые блокировки аккаунтов</li>
+                    </ul>
+                    <div><span class="badge">🎯 Для серьёзных (A2+)</span></div>
+                </div>
+                <!-- HelloTalk -->
+                <div class="card">
+                    <h3>HelloTalk <span class="rating">⭐ 4.6/5 (выборка)</span></h3>
+                    <p><strong>30+ млн</strong> пользователей. Социальная сеть + AI-инструменты.</p>
+                    <ul class="pros-list"><i class="fas fa-check-circle" style="color:#16a34a;"></i> <strong>Плюсы:</strong>
+                        <li>✔ Встроенный переводчик и коррекция ошибок</li>
+                        <li>✔ Лента постов (можно публиковать и получать исправления)</li>
+                        <li>✔ 66.7% пользователей считают приложение безопасным</li>
+                        <li>✔ Много бесплатных функций</li>
+                    </ul>
+                    <ul class="cons-list"><i class="fas fa-times-circle" style="color:#dc2626;"></i> <strong>Минусы:</strong>
+                        <li>✖ Платная подписка (~9€/мес для расширенных функций)</li>
+                        <li>✖ Технические сбои, долгая загрузка</li>
+                        <li>✖ Нет тёмного режима (жалобы пользователей)</li>
+                        <li>✖ Иногда фейковые аккаунты</li>
+                    </ul>
+                    <div><span class="badge">🎯 Для новичков (A1-A2)</span></div>
+                </div>
+                <!-- Lingbe -->
+                <div class="card">
+                    <h3>Lingbe <span class="rating">⭐ 4.09/5</span></h3>
+                    <p><strong>2.38 млн</strong> загрузок. Только голосовые звонки.</p>
+                    <ul class="pros-list"><i class="fas fa-check-circle" style="color:#16a34a;"></i> <strong>Плюсы:</strong>
+                        <li>✔ Кредитная система (помогаешь другим → получаешь минуты)</li>
+                        <li>✔ Моментальное соединение с носителем</li>
+                        <li>✔ Отлично для преодоления страха речи</li>
+                        <li>✔ Не локализован → полное погружение</li>
+                    </ul>
+                    <ul class="cons-list"><i class="fas fa-times-circle" style="color:#dc2626;"></i> <strong>Минусы:</strong>
+                        <li>✖ Частые технические проблемы (эхо, разъединения)</li>
+                        <li>✖ Нет текстового чата (только звонки)</li>
+                        <li>✖ Проблемы с верификацией аккаунтов</li>
+                        <li>✖ Мало русскоязычных пользователей</li>
+                    </ul>
+                    <div><span class="badge">🎯 Для смелых (B1+)</span></div>
+                </div>
+                <!-- Speaky -->
+                <div class="card">
+                    <h3>Speaky <span class="rating">⭐ 3.9/5</span></h3>
+                    <p><strong>133 000+</strong> оценок. Текст и аудио.</p>
+                    <ul class="pros-list"><i class="fas fa-check-circle" style="color:#16a34a;"></i> <strong>Плюсы:</strong>
+                        <li>✔ Удобные фильтры поиска (возраст, интересы, страна)</li>
+                        <li>✔ Простой и минималистичный интерфейс</li>
+                        <li>✔ Бесплатно без подписки</li>
+                    </ul>
+                    <ul class="cons-list"><i class="fas fa-times-circle" style="color:#dc2626;"></i> <strong>Минусы:</strong>
+                        <li>✖ После обновлений приложение "стало мёртвым" (пользователи не отвечают)</li>
+                        <li>✖ Много спама и фейков</li>
+                        <li>✖ Нет встроенного переводчика</li>
+                        <li>✖ Технические сбои, медленная загрузка</li>
+                    </ul>
+                    <div><span class="badge">🎯 Для опытных (B2+)</span></div>
+                </div>
+        </section>
+
+        <!-- 12 ВРЕМЁН (расширенные) -->
+        <section id="tenses" class="section">
+            <h2 class="section-title">📖 12 английских времён</h2>
+            <div class="grammar-grid" id="tensesContainer"></div>
+        </section>
+
+        <!-- ГРАММАТИЧЕСКИЕ ПРАВИЛА (расширенные) -->
+        <section id="rules" class="section">
+            <h2 class="section-title">📚 Грамматические правила</h2>
+            <div class="rules-list" id="rulesContainer"></div>
+        </section>
+
+        <!-- О ПРОЕКТЕ -->
+        <section id="about" class="section">
+            <h2 class="section-title">🎓 О проекте</h2>
+            <div style="max-width: 800px;">
+                <p><strong>Автор:</strong> Попов Лев, 9И класс, лицей №3, Иркутск</p>
+                <p><strong>Руководитель:</strong> Сурова В.Ю.</p>
+                <p><strong>Цель проекта:</strong> создание практических рекомендаций и веб-сайта для изучения английского через мессенджеры и общение с носителями.</p>
+                <p><strong>Особенность рекомендаций:</strong> поэтапность, опора на 1000+ отзывов, учёт уровня языка, количественные данные (улучшение результатов до +50,1%).</p>
+                <p>На сайте представлены карточки 5 приложений с детальными плюсами/минусами, 12 времён с тремя примерами и сигнальными словами, а также 7 грамматических правил с подробными объяснениями и примерами.</p>
+                <p>🔹 Адаптивный дизайн (мобильные устройства и ПК) <br>
+                   🔹 Тёмный режим для комфортного использования вечером <br>
+                   🔹 Интерактивные блоки (раскрытие по клику)</p>
+                <p>Сайт является продуктом проектной работы и может использоваться как самостоятельный справочник для школьников.</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 — Проект «Английский язык через мессенджеры» | Лицей №3, Иркутск</p>
+    </div>
+</footer>
+
+<script>
+    // Расширенные данные по 12 временам (три примера, сигнальные слова)
+    const tensesData = [
+        { name: "Present Simple", formula: "V / V(s)", examples: ["I work every day.", "She speaks English fluently.", "The sun rises in the east."], signal: "always, often, usually, sometimes, never, every day/week", use: "факты, привычки, расписания, общие истины" },
+        { name: "Present Continuous", formula: "am/is/are + V-ing", examples: ["She is reading a book now.", "They are playing football at the moment.", "I am studying for my exam these days."], signal: "now, at the moment, today, these days, currently", use: "действие прямо сейчас, временная ситуация, раздражение (always)" },
+        { name: "Present Perfect", formula: "have/has + V3", examples: ["I have seen that film already.", "She has lived in Paris for 5 years.", "They have just finished dinner."], signal: "already, yet, just, ever, never, for, since", use: "результат, жизненный опыт, действие с незаконченным временным периодом" },
+        { name: "Present Perfect Continuous", formula: "have/has been + V-ing", examples: ["I have been waiting for an hour.", "She has been working here since 2018.", "They have been studying all morning."], signal: "for, since, all day/week, lately", use: "действие началось в прошлом и всё ещё длится, или виден результат длительности" },
+        { name: "Past Simple", formula: "V2 / V-ed", examples: ["I visited London last year.", "She bought a new car yesterday.", "They watched a movie last night."], signal: "yesterday, last week/month, in 2020, ago", use: "завершённое действие в прошлом (конкретное время)" },
+        { name: "Past Continuous", formula: "was/were + V-ing", examples: ["I was sleeping when you called.", "She was cooking at 7 pm.", "They were walking home when it started to rain."], signal: "when, while, at 5 o'clock yesterday", use: "длительное действие, прерванное другим; фон в прошлом" },
+        { name: "Past Perfect", formula: "had + V3", examples: ["I had already eaten when she arrived.", "She had finished work before 6 pm.", "They had never seen such a beautiful sunset."], signal: "already, just, never, by the time, before, after", use: "действие, завершённое до другого действия в прошлом" },
+        { name: "Past Perfect Continuous", formula: "had been + V-ing", examples: ["I had been waiting for two hours before the bus came.", "She had been studying all day, so she was tired.", "They had been living in London for 5 years before moving."], signal: "for, since, before, all day", use: "длительное действие, которое происходило до другого действия в прошлом" },
+        { name: "Future Simple", formula: "will + V", examples: ["I will call you tomorrow.", "She will help you with the task.", "They will probably arrive late."], signal: "tomorrow, next week, soon, probably, I think", use: "предсказание, спонтанное решение, обещание, угроза" },
+        { name: "Future Continuous", formula: "will be + V-ing", examples: ["I will be working at 8 pm.", "She will be travelling next month.", "They will be waiting for you at the station."], signal: "at this time tomorrow, next week, in an hour", use: "действие в определённый момент в будущем" },
+        { name: "Future Perfect", formula: "will have + V3", examples: ["By 2027, I will have graduated.", "She will have finished the report by Monday.", "They will have built the bridge by next year."], signal: "by, by the time, before", use: "действие, которое завершится к определённому моменту в будущем" },
+        { name: "Future Perfect Continuous", formula: "will have been + V-ing", examples: ["By June, I will have been working here for 3 years.", "She will have been studying for 2 hours by the time you arrive.", "They will have been living in this city for a decade next month."], signal: "by … for, for, since", use: "длительность действия к определённому моменту в будущем" }
+    ];
+
+    const rulesData = [
+        { title: "Артикли (a/an, the, zero article)", content: "<strong>a/an</strong> — неопределённый, используется с единственными исчисляемыми существительными, когда говорим о чём-то впервые или неконкретном.<br><em>Пример: I saw a cat. (какой-то кот)</em><br><strong>the</strong> — определённый, когда речь о конкретном предмете или уже упомянутом.<br><em>Пример: The cat was black. (тот самый кот)</em><br><strong>Нулевой артикль</strong> — с абстрактными понятиями, именами, видами спорта, с 'breakfast/lunch/dinner'.<br><em>Пример: Life is beautiful. She plays tennis.</em>" },
+        { title: "Порядок слов в английском предложении", content: "Строгий порядок: <strong>Подлежащее + Сказуемое + Дополнение + Обстоятельство</strong>.<br>Пример: <em>I (подл.) love (сказ.) coffee (доп.) very much (обст.)</em>.<br>В вопросах — инверсия: <em>Do you like coffee?</em><br>В отрицаниях — частица not после вспомогательного глагола: <em>I do not like coffee.</em>" },
+        { title: "Предлоги времени (in, at, on)", content: "<strong>in</strong> — годы, месяцы, века, время суток (кроме ночи): <em>in 2025, in May, in the morning</em><br><strong>on</strong> — дни и даты: <em>on Monday, on July 5th, on my birthday</em><br><strong>at</strong> — точное время, праздники, ночь: <em>at 5 pm, at night, at Christmas</em><br><strong>Исключения:</strong> at the weekend (BrE), on the weekend (AmE), in the morning / afternoon / evening." },
+        { title: "Модальные глаголы (can, must, should, may)", content: "<strong>can</strong> — способность, разрешение: <em>I can swim. Can I open the window?</em><br><strong>must</strong> — строгая необходимость, долженствование: <em>You must wear a seatbelt.</em><br><strong>should</strong> — совет, рекомендация: <em>You should see a doctor.</em><br><strong>may</strong> — возможность, разрешение (формально): <em>May I come in?</em><br>После модальных глаголов инфинитив без <strong>to</strong>." },
+        { title: "Условные предложения (0, 1, 2 типы)", content: "<strong>0 тип</strong> (факты, всегда true): If + Present Simple, Present Simple. <em>If you heat water, it boils.</em><br><strong>1 тип</strong> (реальное условие в будущем): If + Present Simple, will + V. <em>If it rains, we'll stay home.</em><br><strong>2 тип</strong> (нереальное/воображаемое настоящее): If + Past Simple, would + V. <em>If I were rich, I would travel the world.</em><br>(для 2 типа <strong>were</strong> используется для всех лиц)" },
+        { title: "Пассивный залог (Passive Voice)", content: "Образуется: <strong>to be + V3</strong>. Время показывает форма глагола to be.<br>Примеры: <em>The letter is written (Present Simple). The letter was written yesterday (Past Simple). The letter will be written tomorrow (Future Simple).</em><br>Используется, когда действие важнее исполнителя: <em>My car was stolen.</em>" },
+        { title: "Герундий vs Инфинитив", content: "<strong>Герундий (V-ing)</strong> — после глаголов: enjoy, finish, mind, suggest, avoid, и после предлогов.<br><em>I enjoy reading. She is good at dancing.</em><br><strong>Инфинитив (to + V)</strong> — после глаголов: want, decide, hope, promise, и для выражения цели.<br><em>I want to learn English. He went to buy milk.</em><br>Некоторые глаголы меняют смысл: <em>stop smoking</em> (бросить курить) vs <em>stop to smoke</em> (остановиться, чтобы закурить)." }
+    ];
+
+    function buildTenses() {
+        const container = document.getElementById('tensesContainer');
+        tensesData.forEach(t => {
+            const div = document.createElement('div');
+            div.className = 'grammar-item';
+            // Формируем HTML с тремя примерами
+            let examplesHtml = '<div class="example-box"><strong>📌 Примеры:</strong><ul>';
+            t.examples.forEach(ex => { examplesHtml += `<li>${ex}</li>`; });
+            examplesHtml += '</ul></div>';
+            div.innerHTML = `
+                <div class="tense-name">${t.name} <span style="font-size:0.8rem; font-weight:normal;">${t.formula}</span></div>
+                <div style="font-size:0.8rem; color:#4b5563; margin-top: 6px;">📌 Сигнальные слова: ${t.signal}</div>
+                <div class="grammar-detail">
+                    ${examplesHtml}
+                    <div><strong>📖 Употребление:</strong> ${t.use}</div>
+                </div>
+            `;
+            div.addEventListener('click', (e) => {
+                e.stopPropagation();
+                div.classList.toggle('open');
+            });
+            container.appendChild(div);
+        });
+    }
+
+    function buildRules() {
+        const container = document.getElementById('rulesContainer');
+        rulesData.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'rule-item';
+            div.innerHTML = `
+                <div class="rule-title">
+                    <span>📌 ${r.title}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="rule-content">${r.content}</div>
+            `;
+            div.addEventListener('click', () => {
+                div.classList.toggle('open');
+                const icon = div.querySelector('.fa-chevron-down');
+                if (icon) {
+                    if (div.classList.contains('open')) {
+                        icon.className = 'fas fa-chevron-up';
+                    } else {
+                        icon.className = 'fas fa-chevron-down';
+                    }
+                }
+            });
+            container.appendChild(div);
+        });
+    }
+
+    // Dark mode toggle
+    const toggleBtn = document.getElementById('darkModeToggle');
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const icon = toggleBtn.querySelector('i');
+        const span = toggleBtn.querySelector('span');
+        if (document.body.classList.contains('dark')) {
+            icon.className = 'fas fa-sun';
+            span.innerText = 'Светлая';
+        } else {
+            icon.className = 'fas fa-moon';
+            span.innerText = 'Тёмная';
+        }
+    });
+
+    buildTenses();
+    buildRules();
+</script>
+</body>
+</html>
